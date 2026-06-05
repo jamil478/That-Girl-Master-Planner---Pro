@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>That Girl Master Planner - Pro</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@400;500;600&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFF8F5; --card:rgba(255,250,248,0.8); --primary:#C9956C; --secondary:#E8D5C4; --text:#2D2D2D; --success:#A8C5A0;
+}
+[data-theme="dark"]{
+  --bg:#1a1a1a; --card:rgba(40,40,40,0.8); --text:#f0f0f0; --secondary:#3a3a3a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--bg);
+  font-family:'DM Sans';
+  color:var(--text);
+  padding:30px 20px;
+  min-height:100vh;
+  background-image: 
+    radial-gradient(circle at 20% 30%, rgba(232,213,196,0.2) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(201,149,108,0.15) 0%, transparent 50%);
+  transition:0.3s;
+}
+.container{max-width:900px;margin:0 auto}
+
+/* Tabs */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:30px;justify-content:center}
+.tab{
+  padding:12px 24px;border-radius:50px;
+  background:var(--card);border:2px solid var(--secondary);
+  cursor:pointer;font-weight:600;transition:0.3s;
+  font-family:'DM Sans';
+}
+.tab.active{background:var(--primary);color:white;border-color:var(--primary);transform:scale(1.05)}
+.tab-content{display:none}
+.tab-content.active{display:block;animation:fadeIn 0.5s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* Glass card */
+.card{
+  background:var(--card);
+  backdrop-filter:blur(12px);
+  border:2px solid transparent;
+  background-image: linear-gradient(var(--card), var(--card)), 
+                    linear-gradient(135deg, var(--primary), var(--secondary));
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  border-radius:24px;
+  padding:30px;
+  margin-bottom:30px;
+  box-shadow:0 8px 32px rgba(201,149,108,0.15);
+}
+
+.header{text-align:center;padding:40px 20px}
+.header h1{
+  font-family:'Playfair Display';
+  font-size:42px;
+  background:linear-gradient(135deg,var(--primary),#E8A87C);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  margin-bottom:10px;
+}
+.subtitle{font-family:'Dancing Script';font-size:22px;color:var(--primary)}
+.tagline{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--primary);margin-top:8px}
+
+/* Theme toggle */
+.theme-toggle{
+  position:fixed;top:20px;right:20px;
+  background:var(--primary);
+  border:none;
+  border-radius:50%;
+  width:50px;height:50px;
+  font-size:20px;
+  cursor:pointer;
+  box-shadow:0 4px 15px rgba(201,149,108,0.3);
+  transition:0.3s;z-index:100;
+}
+.theme-toggle:hover{transform:scale(1.1)}
+
+/* Progress ring */
+.progress-wrap{display:flex;align-items:center;gap:20px;margin-bottom:25px}
+.progress-ring{width:80px;height:80px;transform:rotate(-90deg)}
+.progress-ring circle{fill:none;stroke-width:8}
+.progress-ring .bg{stroke:var(--secondary)}
+.progress-ring .progress{stroke:var(--primary);stroke-linecap:round;transition:stroke-dashoffset 0.5s ease}
+.progress-text{font-size:24px;font-weight:700;color:var(--primary)}
+
+/* Grid layouts */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+@media(max-width:768px){.grid-2,.grid-3{grid-template-columns:1fr}}
+
+/* Inputs */
+.checklist-item{
+  display:flex;gap:12px;align-items:center;
+  padding:12px;border-radius:12px;transition:0.2s;
+}
+.checklist-item:hover{background:rgba(232,213,196,0.2)}
+.checklist-item input[type="checkbox"]{
+  width:22px;height:22px;cursor:pointer;accent-color:var(--success);
+}
+.checklist-item input[type="text"], textarea, input[type="date"]{
+  flex:1;border:none;background:transparent;
+  font-size:15px;color:var(--text);
+  font-family:'DM Sans';padding:8px;
+}
+textarea{resize:vertical;min-height:60px;border:1px solid var(--secondary);border-radius:8px}
+input:focus,textarea:focus{outline:none;border-color:var(--primary)}
+
+/* Affirmation */
+.affirmation{
+  background:linear-gradient(135deg,var(--secondary),#F5E6D3);
+  border-radius:20px;padding:25px;text-align:center;
+  border:2px solid var(--primary);
+}
+.affirmation-text{
+  font-family:'Dancing Script';
+  font-size:26px;color:var(--text);
+  margin-bottom:8px;
+}
+
+/* Buttons */
+.btn-group{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.btn{
+  padding:12px 28px;border-radius:50px;
+  border:none;font-weight:600;
+  cursor:pointer;transition:0.3s;
+  font-family:'DM Sans';
+}
+.btn-primary{background:var(--primary);color:white}
+.btn-primary:hover{transform:scale(1.05);box-shadow:0 6px 20px rgba(201,149,108,0.3)}
+.btn-secondary{background:transparent;border:2px solid var(--primary);color:var(--primary)}
+
+.section-title{
+  font-family:'Playfair Display';
+  font-size:20px;
+  margin-bottom:18px;
+  display:flex;align-items:center;gap:8px;
+}
+.section-title::before{content:'✦';color:var(--primary);font-size:16px}
+
+.month-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.month-card{
+  padding:15px;text-align:center;
+  background:var(--card);border-radius:12px;
+  border:1px solid var(--secondary);cursor:pointer;
+  transition:0.3s;
+}
+.month-card:hover{transform:scale(1.05);border-color:var(--primary)}
+
+@media print{.theme-toggle,.tabs,.btn-group{display:none} .card{box-shadow:none;border:1px solid #ddd} .tab-content{display:block !important}}
+@media(max-width:768px){.header h1{font-size:32px} .card{padding:20px}}
+</style>
+</head>
+<body>
+
+<button class="theme-toggle" onclick="toggleTheme()">☀️</button>
+
+<div class="container">
+  
+  <div class="card header">
+    <h1>That Girl Master Planner</h1>
+    <div class="subtitle">Plan. Track. Glow. Repeat.</div>
+    <div class="tagline">your complete self-growth system</div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <div class="tab active" onclick="showTab('morning')">🌅 Morning</div>
+    <div class="tab" onclick="showTab('evening')">🌙 Evening</div>
+    <div class="tab" onclick="showTab('weekly')">📅 Weekly</div>
+    <div class="tab" onclick="showTab('monthly')">📆 Monthly</div>
+    <div class="tab" onclick="showTab('yearly')">🎯 Yearly</div>
+  </div>
+
+  <!-- MORNING TAB -->
+  <div class="tab-content active" id="morning">
+    <div class="card affirmation">
+      <div style="font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--primary);font-weight:600;margin-bottom:8px">Today's Affirmation</div>
+      <div class="affirmation-text" id="affirmation">I wake up with purpose and gratitude.</div>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">Morning Rituals</h2>
+      <div class="progress-wrap">
+        <svg class="progress-ring">
+          <circle class="bg" cx="40" cy="40" r="36"></circle>
+          <circle class="progress" cx="40" cy="40" r="36" id="m-progress"></circle>
+        </svg>
+        <div>
+          <div class="progress-text" id="m-percent">0%</div>
+          <div style="font-size:13px;opacity:0.7">Completed</div>
+        </div>
+      </div>
+      <div id="m-checklist">
+        <div class="checklist-item"><input type="checkbox" id="m1"><input type="text" value="🛏️ Make my bed" id="m1t"></div>
+        <div class="checklist-item"><input type="checkbox" id="m2"><input type="text" value="💧 Drink 500ml water" id="m2t"></div>
+        <div class="checklist-item"><input type="checkbox" id="m3"><input type="text" value="🧖‍♀️ Skincare routine" id="m3t"></div>
+        <div class="checklist-item"><input type="checkbox" id="m4"><input type="text" value="🏃 Move my body 15min" id="m4t"></div>
+        <div class="checklist-item"><input type="checkbox" id="m5"><input type="text" value="📖 Journal 10 minutes" id="m5t"></div>
+        <div class="checklist-item"><input type="checkbox" id="m6"><input type="text" value="🍓 Healthy breakfast" id="m6t"></div>
+        <div class="checklist-item"><input type="checkbox" id="m7"><input type="text" value="📵 No phone for 30min" id="m7t"></div>
+        <div class="checklist-item"><input type="checkbox" id="m8"><input type="text" value="✍️ Set top 3 priorities" id="m8t"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EVENING TAB -->
+  <div class="tab-content" id="evening">
+    <div class="card">
+      <h2 class="section-title">Evening Wind Down</h2>
+      <div class="progress-wrap">
+        <svg class="progress-ring">
+          <circle class="bg" cx="40" cy="40" r="36"></circle>
+          <circle class="progress" cx="40" cy="40" r="36" id="e-progress"></circle>
+        </svg>
+        <div>
+          <div class="progress-text" id="e-percent">0%</div>
+          <div style="font-size:13px;opacity:0.7">Completed</div>
+        </div>
+      </div>
+      <div id="e-checklist">
+        <div class="checklist-item"><input type="checkbox" id="e1"><input type="text" value="📱 Digital detox 1hr before bed" id="e1t"></div>
+        <div class="checklist-item"><input type="checkbox" id="e2"><input type="text" value="📝 Write 3 gratitudes" id="e2t"></div>
+        <div class="checklist-item"><input type="checkbox" id="e3"><input type="text" value="📚 Read 10 pages" id="e3t"></div>
+        <div class="checklist-item"><input type="checkbox" id="e4"><input type="text" value="🧘 Meditation 5min" id="e4t"></div>
+        <div class="checklist-item"><input type="checkbox" id="e5"><input type="text" value="🛏️ Prep for tomorrow" id="e5t"></div>
+        <div class="checklist-item"><input type="checkbox" id="e6"><input type="text" value="💧 Herbal tea + skincare" id="e6t"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2 class="section-title">Daily Reflection</h2>
+      <textarea placeholder="What made me smile today?" id="reflection"></textarea>
+      <textarea placeholder="What could I do better tomorrow?" id="improve" style="margin-top:10px"></textarea>
+    </div>
+  </div>
+
+  <!-- WEEKLY TAB -->
+  <div class="tab-content" id="weekly">
+    <div class="card">
+      <h2 class="section-title">Week of <input type="date" id="weekDate"></h2>
+      <div class="grid-2">
+        <div>
+          <h3 style="margin-bottom:12px">Weekly Goals</h3>
+          <textarea placeholder="Top 3 goals this week..." id="wGoals" rows="6"></textarea>
+        </div>
+        <div>
+          <h3 style="margin-bottom:12px">Self-Care Check</h3>
+          <div class="checklist-item"><input type="checkbox" id="w1"><input type="text" value="Hair wash + mask" id="w1t"></div>
+          <div class="checklist-item"><input type="checkbox" id="w2"><input type="text" value="Deep clean room" id="w2t"></div>
+          <div class="checklist-item"><input type="checkbox" id="w3"><input type="text" value="Meal prep" id="w3t"></div>
+          <div class="checklist-item"><input type="checkbox" id="w4"><input type="text" value="Call family/friend" id="w4t"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MONTHLY TAB -->
+  <div class="tab-content" id="monthly">
+    <div class="card">
+      <h2 class="section-title">Monthly Reset</h2>
+      <div class="month-grid" id="monthGrid"></div>
+      <div style="margin-top:20px">
+        <h3 style="margin-bottom:12px">Monthly Intentions</h3>
+        <textarea placeholder="What do I want to focus on this month?" id="mIntentions" rows="4"></textarea>
+        <textarea placeholder="Habits to build / break..." id="mHabits" rows="4" style="margin-top:10px"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- YEARLY TAB -->
+  <div class="tab-content" id="yearly">
+    <div class="card">
+      <h2 class="section-title">Yearly Vision 2026</h2>
+      <div class="grid-2">
+        <div>
+          <h3 style="margin-bottom:12px">3 Main Goals</h3>
+          <input type="text" placeholder="Goal 1" id="y1" style="width:100%;margin-bottom:8px;border:1px solid var(--secondary);border-radius:8px">
+          <input type="text" placeholder="Goal 2" id="y2" style="width:100%;margin-bottom:8px;border:1px solid var(--secondary);border-radius:8px">
+          <input type="text" placeholder="Goal 3" id="y3" style="width:100%;border:1px solid var(--secondary);border-radius:8px">
+        </div>
+        <div>
+          <h3 style="margin-bottom:12px">Word of the Year</h3>
+          <input type="text" placeholder="e.g. Growth, Abundance, Peace" id="yWord" style="width:100%;padding:12px;border:1px solid var(--secondary);border-radius:8px;font-size:18px;text-align:center">
+        </div>
+      </div>
+      <textarea placeholder="Letter to my future self..." id="yLetter" rows="6" style="margin-top:20px"></textarea>
+    </div>
+  </div>
+
+  <!-- ACTIONS -->
+  <div class="btn-group">
+    <button class="btn btn-primary" onclick="window.print()">📄 Export PDF</button>
+    <button class="btn btn-secondary" onclick="resetAll()">🔄 Reset All Data</button>
+  </div>
+
+</div>
+
+<script>
+// Tabs
+function showTab(id){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById(id).classList.add('active');
+}
+
+// Daily affirmations
+const affirmations = [
+  "I wake up with purpose and gratitude.",
+  "Today I choose joy and growth.",
+  "My energy creates my reality.",
+  "I am becoming my best self.",
+  "Every morning is a fresh start.",
+  "I radiate confidence and calm.",
+  "I am worthy of all good things."
+];
+document.getElementById('affirmation').textContent = affirmations[new Date().getDate() % affirmations.length];
+
+// Progress rings
+function setupProgress(prefix, total){
+  const circle = document.getElementById(prefix+'-progress');
+  const radius = circle.r.baseVal.value;
+  const circumference = radius * 2 * Math.PI;
+  circle.style.strokeDasharray = `${circumference} ${circumference}`;
+  
+  function update(){
+    const checks = document.querySelectorAll(`#${prefix}-checklist input[type="checkbox"]`);
+    const done = Array.from(checks).filter(c=>c.checked).length;
+    const percent = Math.round((done/total)*100);
+    document.getElementById(prefix+'-percent').textContent = percent + '%';
+    const offset = circumference - (percent/100) * circumference;
+    circle.style.strokeDashoffset = offset;
+    
+    checks.forEach((c,i)=>localStorage.setItem(prefix+'_c'+i, c.checked));
+    document.querySelectorAll(`#${prefix}-checklist input[type="text"]`).forEach((t,i)=>localStorage.setItem(prefix+'_t'+i, t.value));
+  }
+  document.querySelectorAll(`#${prefix}-checklist input`).forEach(input=>input.onchange=update);
+  update();
+  
+  // Load
+  for(let i=0;i<total;i++){
+    const c = localStorage.getItem(prefix+'_c'+i);
+    const t = localStorage.getItem(prefix+'_t'+i);
+    if(c) document.getElementById(prefix+(i+1)).checked = c==='true';
+    if(t) document.getElementById(prefix+(i+1)+'t').value = t;
+  }
+}
+setupProgress('m', 8);
+setupProgress('e', 6);
+
+// Monthly grid
+const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+months.forEach(m=>{
+  const card = document.createElement('div');
+  card.className = 'month-card';
+  card.innerHTML = `<strong>${m}</strong>`;
+  document.getElementById('monthGrid').appendChild(card);
+});
+
+// Save all inputs
+document.querySelectorAll('textarea,input[type="date"],input[type="text"]').forEach(input=>{
+  input.onchange = () => localStorage.setItem(input.id, input.value);
+  const saved = localStorage.getItem(input.id);
+  if(saved) input.value = saved;
+});
+
+// Theme
+function toggleTheme(){
+  const html = document.documentElement;
+  const btn = document.querySelector('.theme-toggle');
+  if(html.getAttribute('data-theme')==='dark'){
+    html.removeAttribute('data-theme');
+    btn.textContent = '☀️';
+    localStorage.setItem('theme','light');
+  } else {
+    html.setAttribute('data-theme','dark');
+    btn.textContent = '🌙';
+    localStorage.setItem('theme','dark');
+  }
+}
+if(localStorage.getItem('theme')==='dark') toggleTheme();
+
+// Reset
+function resetAll(){
+  if(confirm('Delete all data? This cannot be undone.')){
+    localStorage.clear();
+    location.reload();
+  }
+}
+
+// Set current week
+document.getElementById('weekDate').valueAsDate = new Date();
+</script>
+</body>
+          </html>
